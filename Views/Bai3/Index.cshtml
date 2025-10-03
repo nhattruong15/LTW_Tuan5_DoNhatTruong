@@ -1,0 +1,48 @@
+﻿@model IEnumerable<DoNhatTruong_2001207208_Tuan5.Models.Loai>
+
+@{
+    ViewBag.Title = "Danh sách Loại";
+    Layout = "~/Views/Share/_LayoutPage1.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">Danh sách Loại</h2>
+
+    <div class="mb-3 text-end">
+        <a class="btn btn-primary" href="@Url.Action("Create", "Loai")">
+            <i class="bi bi-plus-circle"></i> Thêm mới
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width: 120px;">Mã Loại</th>
+                    <th>Tên Loại</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.maLoai</td>
+                        <td class="text-start ps-3">@item.tenLoai</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", "Loai", new { id = item.maLoai })">Sửa</a>
+                                <a class="btn btn-sm btn-info" href="@Url.Action("Details", "Loai", new { id = item.maLoai })">Chi tiết</a>
+                                <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", "Loai", new { id = item.maLoai })">Xóa</a>
+                            </div>
+                        </td>
+                        <td class="text-start ps-3">
+                            <a href="@Url.Action("SanPhamTheoLoai", "Bai3", new { id = item.maLoai })">
+                                @item.tenLoai
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

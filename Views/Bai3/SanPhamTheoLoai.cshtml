@@ -1,0 +1,39 @@
+﻿@model IEnumerable<DoNhatTruong_2001207208_Tuan5.Models.SanPham>
+@{
+    ViewBag.Title = "SanPhamTheoLoai";
+    Layout = "~/Views/Share/_LayoutPage1.cshtml";
+}
+
+<h2>SanPhamTheoLoai</h2>
+
+<div class="container mt-4">
+    <h2 class="mb-3 text-center">Danh sách sản phẩm - @ViewBag.TenLoai</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên SP</th>
+                    <th>Giá</th>
+                    <th>Mô tả</th>
+                    <th>Hình ảnh</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in Model)
+                {
+                    <tr>
+                        <td>@sp.maSP</td>
+                        <td class="text-start ps-3">@sp.tenSP</td>
+                        <td>@string.Format("{0:0,0} VNĐ", sp.gia)</td>
+                        <td class="text-start ps-3">@sp.moTa</td>
+                        <td>
+                            <img src="@Url.Content(sp.duongDan)" alt="@sp.tenSP" style="width:80px;height:auto;" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
